@@ -1,5 +1,63 @@
 # healthtools-design-system
 
-Sistema de diseño de HealthTools: tokens de color, tipografía, espaciado y componentes comunes.
+Sistema de diseño de HealthTools: **tokens** (color, tipografía, espaciado, radios, sombras, movimiento) y una
+**base** accesible común para el portal y todas las apps. Belleza = claridad + consistencia + espacio en blanco.
 
-Forma parte de [HealthTools](https://github.com/Leined18/Health_Tools_JavaProyect). Ver el ADR-001 del repo paraguas para el contrato que cumple cada pieza.
+Forma parte de [HealthTools](https://github.com/Leined18/Health_Tools_JavaProyect) (ADR-004).
+
+## Uso
+
+```bash
+npm install github:Leined18/healthtools-design-system#<commit>
+```
+
+En `angular.json`, antes de los estilos propios:
+
+```json
+"styles": [
+  "node_modules/@healthtools/design-system/css/tokens.css",
+  "node_modules/@healthtools/design-system/css/base.css",
+  "src/styles.css"
+]
+```
+
+Y en el CSS de la app, siempre tokens semánticos, nunca colores a mano:
+
+```css
+.card {
+  padding: var(--ht-space-4);
+  color: var(--ht-color-text);
+  background: var(--ht-color-surface);
+  border: 1px solid var(--ht-color-border);
+  border-radius: var(--ht-radius-md);
+  box-shadow: var(--ht-shadow-md);
+}
+```
+
+## Tokens
+
+| Grupo | Tokens | Notas |
+|---|---|---|
+| Superficies y texto | `--ht-color-bg`, `-surface`, `-surface-muted`, `-text`, `-text-muted`, `-text-on-primary`, `-border` | |
+| Marca | `--ht-color-primary`, `-primary-strong`, `-primary-soft`, `-brand-deep` | Sobre `primary-soft`, el texto va en `primary-strong` |
+| Estados | `--ht-color-danger`, `-warning`, `-success` (+ `-soft` y `-border`) | El texto de estado va sobre su `-soft` |
+| Tipografía | `--ht-font-sans`, `--ht-text-xs` … `--ht-text-3xl`, `--ht-weight-*`, `--ht-leading-*` | |
+| Espaciado | `--ht-space-1` (4 px) … `--ht-space-8` (64 px) | |
+| Forma | `--ht-radius-sm/md/lg/full`, `--ht-shadow-sm/md/lg`, `--ht-focus-ring` | |
+| Movimiento | `--ht-duration-fast/normal`, `--ht-ease` | Se ponen a 0 con "reducir movimiento" |
+| Accesibilidad | `--ht-target-min` (44 px) | Tamaño mínimo de botones y enlaces táctiles |
+
+La paleta base (`--ht-teal-*`, `--ht-slate-*`, …) solo sirve para definir los semánticos.
+
+`base.css` añade tipografía, foco visible, `.ht-skip-link`, `.ht-visually-hidden` y respeta
+`prefers-reduced-motion`.
+
+## Accesibilidad
+
+`npm test` comprueba que todas las parejas de texto y fondo cumplen **WCAG 2.2 AA** (4,5:1) y la CI lo
+ejecuta en cada cambio. Si añades un color, añade su pareja en `scripts/check-contrast.mjs`.
+
+## Versiones
+
+Cambios compatibles (tokens nuevos) suben la versión menor; renombrar o quitar un token es un cambio mayor y
+hay que actualizar el portal y las apps a la vez.
