@@ -1,0 +1,106 @@
+/*
+ * HealthTools: tokens de diseño v0.1.
+ * Única fuente de colores, tipografía, espaciado, radios, sombras y movimiento para el portal y las apps.
+ * Usa siempre los semánticos (--ht-color-*); la paleta base (--ht-teal-*, --ht-slate-*) es para definirlos.
+ * Las parejas de texto/fondo cumplen WCAG 2.2 AA: lo comprueba `npm test` (scripts/check-contrast.mjs).
+ */
+:root {
+  /* Paleta base */
+  --ht-teal-50: #eef8f6;
+  --ht-teal-100: #e3f3f1;
+  --ht-teal-200: #b9e1db;
+  --ht-teal-500: #178c80;
+  --ht-teal-600: #147d73;
+  --ht-teal-700: #0f625a;
+  --ht-teal-900: #123f46;
+  --ht-slate-50: #f6f8f9;
+  --ht-slate-100: #eef2f4;
+  --ht-slate-200: #dbe3e8;
+  --ht-slate-500: #5a6b78;
+  --ht-slate-900: #172f40;
+  --ht-white: #ffffff;
+  --ht-red-50: #fdecea;
+  --ht-red-200: #f1c4bf;
+  --ht-red-700: #b42318;
+  --ht-amber-50: #fff7e6;
+  --ht-amber-200: #f3dfb4;
+  --ht-amber-800: #7a4b00;
+  --ht-green-50: #e8f5ee;
+  --ht-green-700: #1d6b43;
+
+  /* Color: superficies y texto */
+  --ht-color-bg: var(--ht-slate-50);
+  --ht-color-surface: var(--ht-white);
+  --ht-color-surface-muted: var(--ht-slate-100);
+  --ht-color-text: var(--ht-slate-900);
+  --ht-color-text-muted: var(--ht-slate-500);
+  --ht-color-text-on-primary: var(--ht-white);
+  --ht-color-border: var(--ht-slate-200);
+
+  /* Color: marca y estados */
+  --ht-color-primary: var(--ht-teal-600);
+  --ht-color-primary-strong: var(--ht-teal-700);
+  --ht-color-primary-soft: var(--ht-teal-100);
+  --ht-color-brand-deep: var(--ht-teal-900);
+  --ht-color-selection: var(--ht-teal-500);
+  --ht-color-danger: var(--ht-red-700);
+  --ht-color-danger-soft: var(--ht-red-50);
+  --ht-color-danger-border: var(--ht-red-200);
+  --ht-color-warning: var(--ht-amber-800);
+  --ht-color-warning-soft: var(--ht-amber-50);
+  --ht-color-warning-border: var(--ht-amber-200);
+  --ht-color-success: var(--ht-green-700);
+  --ht-color-success-soft: var(--ht-green-50);
+
+  /* Tipografía */
+  --ht-font-sans: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ht-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --ht-text-xs: 0.75rem;
+  --ht-text-sm: 0.875rem;
+  --ht-text-md: 1rem;
+  --ht-text-lg: 1.125rem;
+  --ht-text-xl: 1.375rem;
+  --ht-text-2xl: 1.75rem;
+  --ht-text-3xl: 2.5rem;
+  --ht-weight-regular: 400;
+  --ht-weight-medium: 500;
+  --ht-weight-semibold: 600;
+  --ht-weight-bold: 700;
+  --ht-leading-tight: 1.2;
+  --ht-leading-normal: 1.45;
+
+  /* Espaciado (múltiplos de 4 px) */
+  --ht-space-1: 0.25rem;
+  --ht-space-2: 0.5rem;
+  --ht-space-3: 0.75rem;
+  --ht-space-4: 1rem;
+  --ht-space-5: 1.5rem;
+  --ht-space-6: 2rem;
+  --ht-space-7: 3rem;
+  --ht-space-8: 4rem;
+
+  /* Forma y profundidad */
+  --ht-radius-sm: 8px;
+  --ht-radius-md: 12px;
+  --ht-radius-lg: 20px;
+  --ht-radius-full: 999px;
+  --ht-shadow-sm: 0 1px 2px rgb(23 47 64 / 6%);
+  --ht-shadow-md: 0 1px 2px rgb(23 47 64 / 6%), 0 4px 16px rgb(23 47 64 / 6%);
+  --ht-shadow-lg: 0 8px 32px rgb(23 47 64 / 12%);
+  --ht-focus-ring: 0 0 0 3px rgb(20 125 115 / 35%);
+
+  /* Movimiento */
+  --ht-duration-fast: 120ms;
+  --ht-duration-normal: 200ms;
+  --ht-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Tamaño mínimo de lo que se toca (WCAG 2.5.8) */
+  --ht-target-min: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ht-duration-fast: 0ms;
+    --ht-duration-normal: 0ms;
+  }
+}

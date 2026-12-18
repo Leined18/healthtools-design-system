@@ -1,0 +1,94 @@
+/*
+ * HealthTools: base común (opcional). Requiere tokens.css.
+ * Tipografía, foco visible, enlace para saltar al contenido, texto solo para lectores de pantalla
+ * y respeto a "reducir movimiento".
+ */
+:root {
+  font-family: var(--ht-font-sans);
+  color: var(--ht-color-text);
+  background: var(--ht-color-bg);
+  line-height: var(--ht-leading-normal);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--ht-color-bg);
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--ht-leading-tight);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: var(--ht-color-text-on-primary);
+  background: var(--ht-color-selection);
+}
+
+:focus-visible {
+  outline: 2px solid transparent; /* visible en modo de alto contraste de Windows */
+  box-shadow: var(--ht-focus-ring);
+}
+
+.ht-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ht-skip-link {
+  position: absolute;
+  left: -999px;
+  top: var(--ht-space-2);
+  z-index: 10;
+}
+
+.ht-skip-link:focus {
+  left: var(--ht-space-2);
+  padding: var(--ht-space-2) var(--ht-space-3);
+  background: var(--ht-color-surface);
+  border-radius: var(--ht-radius-sm);
+  box-shadow: var(--ht-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
