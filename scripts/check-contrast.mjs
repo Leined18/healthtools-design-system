@@ -1,12 +1,20 @@
 // Comprueba que las parejas de color de tokens.css cumplen WCAG 2.2 AA.
 // Todas las parejas son de texto normal: 4,5:1 (el caso más exigente).
 // Uso: node scripts/check-contrast.mjs  (sale con código 1 si alguna pareja no llega)
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
-const css = readFileSync(new URL('../css/tokens.css', import.meta.url), 'utf8');
-const vars = Object.fromEntries(
-  [...css.matchAll(/(--ht-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]),
-);
+// Cada tema (css/themes/*.css) sobrescribe valores de tokens.css: se comprueban todos.
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const parse = (css) =>
+  Object.fromEntries(
+    [...css.matchAll(/(--ht-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]),
+  );
+const base = parse(read('../css/tokens.css'));
+const themes = [['tokens.css (claro)', base]];
+for (const file of readdirSync(new URL('../css/themes/', import.meta.url)).filter((f) => f.endsWith('.css'))) {
+  themes.push([`themes/${file}`, { ...base, ...parse(read(`../css/themes/${file}`)) }]);
+}
+let vars = base;
 
 export function resolve(name, seen = new Set()) {
   if (seen.has(name)) throw new Error(`Referencia circular en ${name}`);
@@ -40,6 +48,7 @@ const pairs = [
   ['text-on-primary', 'primary', TEXT],
   ['text-on-primary', 'primary-strong', TEXT],
   ['text-on-primary', 'brand-deep', TEXT],
+  ['text-on-primary', 'danger', TEXT],
   ['primary', 'surface', TEXT],
   ['primary', 'bg', TEXT],
   ['primary-strong', 'primary-soft', TEXT],
@@ -54,11 +63,15 @@ const pairs = [
 ];
 
 let failed = 0;
-for (const [fg, bg, min] of pairs) {
-  const ratio = contrast(resolve(`--ht-color-${fg}`), resolve(`--ht-color-${bg}`));
-  const ok = ratio >= min;
-  if (!ok) failed++;
-  console.log(`${ok ? 'ok  ' : 'FALLA'} ${fg} sobre ${bg}: ${ratio.toFixed(2)}:1 (mínimo ${min}:1)`);
+for (const [label, themeVars] of themes) {
+  vars = themeVars;
+  console.log(`\n${label}`);
+  for (const [fg, bg, min] of pairs) {
+    const ratio = contrast(resolve(`--ht-color-${fg}`), resolve(`--ht-color-${bg}`));
+    const ok = ratio >= min;
+    if (!ok) failed++;
+    console.log(`${ok ? 'ok  ' : 'FALLA'} ${fg} sobre ${bg}: ${ratio.toFixed(2)}:1 (mínimo ${min}:1)`);
+  }
 }
 if (failed) {
   console.error(`\n${failed} pareja(s) no cumplen WCAG 2.2 AA.`);

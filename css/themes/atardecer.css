@@ -1,0 +1,46 @@
+/*
+ * Tema «Atardecer» (portal): noche violeta con el brillo cálido de un atardecer.
+ * Se carga después de tokens.css y solo cambia valores: los nombres de los tokens son los mismos.
+ */
+:root {
+  color-scheme: dark;
+
+  --ht-color-bg: #120f24;
+  --ht-color-surface: #1d1838;
+  --ht-color-surface-muted: #2a2250;
+  --ht-color-text: #f6f2ff;
+  --ht-color-text-muted: #c9bfe8;
+  --ht-color-text-on-primary: #160f2e;
+  --ht-color-border: #463b7d;
+
+  --ht-color-primary: #c9a7ff;
+  --ht-color-primary-strong: #efe6ff;
+  --ht-color-primary-soft: #2e2560;
+  --ht-color-brand-deep: #c9a7ff;
+  --ht-color-selection: #7c5cd6;
+
+  --ht-color-accent: #ffffff;
+  --ht-color-accent-strong: #ffe2c2;
+  --ht-color-text-on-accent: #160f2e;
+
+  --ht-color-danger: #ff9b91;
+  --ht-color-danger-soft: #3b1630;
+  --ht-color-danger-border: #7a2c4a;
+  --ht-color-warning: #ffd48f;
+  --ht-color-warning-soft: #352712;
+  --ht-color-warning-border: #6e5320;
+  --ht-color-success: #8be3b9;
+  --ht-color-success-soft: #13302a;
+
+  /* Brillo de marca para palabras destacadas de un titular (nunca en texto largo). */
+  --ht-gradient-brand: linear-gradient(90deg, #c9a7ff 0%, #ff9fd2 55%, #ffc27a 100%);
+  /* Cristal: superficie translúcida sobre el cielo, con su borde de luz. */
+  --ht-glass-bg: rgb(30 24 60 / 62%);
+  --ht-glass-border: rgb(255 255 255 / 14%);
+  --ht-glass-blur: 18px;
+
+  --ht-shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --ht-shadow-md: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 30px rgb(10 6 30 / 45%);
+  --ht-shadow-lg: 0 18px 60px rgb(10 6 30 / 60%);
+  --ht-focus-ring: 0 0 0 2px #120f24, 0 0 0 4px #ffc27a;
+}
