@@ -15,6 +15,7 @@ En `angular.json`, antes de los estilos propios:
 
 ```json
 "styles": [
+  "node_modules/@healthtools/design-system/css/fonts.css",
   "node_modules/@healthtools/design-system/css/tokens.css",
   "node_modules/@healthtools/design-system/css/base.css",
   "src/styles.css"
@@ -39,17 +40,24 @@ Y en el CSS de la app, siempre tokens semánticos, nunca colores a mano:
 | Grupo | Tokens | Notas |
 |---|---|---|
 | Superficies y texto | `--ht-color-bg`, `-surface`, `-surface-muted`, `-text`, `-text-muted`, `-text-on-primary`, `-border` | |
-| Marca | `--ht-color-primary`, `-primary-strong`, `-primary-soft`, `-brand-deep` | Sobre `primary-soft`, el texto va en `primary-strong` |
+| Marca | `--ht-color-primary`, `-primary-strong`, `-primary-soft`, `-brand-deep` | `primary-soft` (salvia) es el tono dominante; `primary` (verde tinta) para enlaces y controles |
+| Acento | `--ht-color-accent`, `-accent-strong`, `-text-on-accent` | Arcilla, **solo** para la acción principal de cada pantalla |
 | Estados | `--ht-color-danger`, `-warning`, `-success` (+ `-soft` y `-border`) | El texto de estado va sobre su `-soft` |
-| Tipografía | `--ht-font-sans`, `--ht-text-xs` … `--ht-text-3xl`, `--ht-weight-*`, `--ht-leading-*` | |
+| Tipografía | `--ht-font-display`, `--ht-font-sans`, `--ht-text-xs` … `--ht-text-3xl`, `--ht-text-display`, `--ht-weight-*`, `--ht-leading-*`, `--ht-tracking-display` | Bricolage Grotesque en titulares, Figtree en el texto |
 | Espaciado | `--ht-space-1` (4 px) … `--ht-space-8` (64 px) | |
 | Forma | `--ht-radius-sm/md/lg/full`, `--ht-shadow-sm/md/lg`, `--ht-focus-ring` | |
 | Movimiento | `--ht-duration-fast/normal`, `--ht-ease` | Se ponen a 0 con "reducir movimiento" |
 | Accesibilidad | `--ht-target-min` (44 px) | Tamaño mínimo de botones y enlaces táctiles |
 
-La paleta base (`--ht-teal-*`, `--ht-slate-*`, …) solo sirve para definir los semánticos.
+La paleta base (`--ht-sage-*`, `--ht-green-ink-*`, `--ht-clay-*`, …) solo sirve para definir los semánticos.
 
-`base.css` añade tipografía, foco visible, `.ht-skip-link`, `.ht-visually-hidden` y respeta
+## Fuentes
+
+`fonts.css` carga Bricolage Grotesque y Figtree **desde el propio paquete** (woff2 variables, unos 60 KB en
+total, solo latín). No se usa Google Fonts: así ninguna visita envía su IP a terceros (RGPD). Licencia SIL OFL
+1.1 en `css/fonts/`.
+
+`base.css` añade tipografía (titulares `h1`–`h3` en la fuente display), foco visible, `.ht-skip-link`, `.ht-visually-hidden` y respeta
 `prefers-reduced-motion`.
 
 ## Accesibilidad
