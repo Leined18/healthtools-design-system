@@ -51,6 +51,21 @@ Y en el CSS de la app, siempre tokens semánticos, nunca colores a mano:
 
 La paleta base (`--ht-sage-*`, `--ht-green-ink-*`, `--ht-clay-*`, …) solo sirve para definir los semánticos.
 
+## Temas
+
+Cada app puede tener su ambiente sin cambiar su CSS: un tema solo da otros valores a los mismos tokens.
+Se carga en `angular.json` **justo después** de `tokens.css`:
+
+| Tema | Archivo | Para | Ambiente |
+|---|---|---|---|
+| Claro | (ninguno) | por defecto | Blanco y salvia, acento arcilla |
+| Atardecer | `css/themes/atardecer.css` | portal | Noche violeta, brillo cálido, cristal; acento blanco |
+| Bosque | `css/themes/bosque.css` | biomagnetismo | Verde bosque, arena y crema |
+
+Los temas oscuros añaden `--ht-gradient-brand` (solo para palabras destacadas de un titular) y
+`--ht-glass-bg`, `--ht-glass-border`, `--ht-glass-blur` para superficies de cristal. `npm test` comprueba el
+contraste AA de todas las parejas en cada tema.
+
 ## Fuentes
 
 `fonts.css` carga Bricolage Grotesque y Figtree **desde el propio paquete** (woff2 variables, unos 60 KB en

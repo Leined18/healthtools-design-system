@@ -1,6 +1,6 @@
 {
   "name": "@healthtools/design-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Tokens de diseño y estilos base de HealthTools (color, tipografía, espaciado, accesibilidad).",
   "license": "UNLICENSED",
   "type": "module",
@@ -10,7 +10,9 @@
   "exports": {
     "./tokens.css": "./css/tokens.css",
     "./base.css": "./css/base.css",
-    "./fonts.css": "./css/fonts.css"
+    "./fonts.css": "./css/fonts.css",
+    "./themes/atardecer.css": "./css/themes/atardecer.css",
+    "./themes/bosque.css": "./css/themes/bosque.css"
   },
   "scripts": {
     "test": "node scripts/check-contrast.mjs"

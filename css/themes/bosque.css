@@ -1,0 +1,44 @@
+/*
+ * Tema «Bosque» (biomagnetismo): verde bosque profundo con tonos arena y crema.
+ * Se carga después de tokens.css y solo cambia valores: los nombres de los tokens son los mismos.
+ */
+:root {
+  color-scheme: dark;
+
+  --ht-color-bg: #0f1d17;
+  --ht-color-surface: #172b22;
+  --ht-color-surface-muted: #1f3a2d;
+  --ht-color-text: #f3ecdf;
+  --ht-color-text-muted: #c2bba8;
+  --ht-color-text-on-primary: #13241c;
+  --ht-color-border: #34503f;
+
+  --ht-color-primary: #dcbd8f;
+  --ht-color-primary-strong: #f3ecdf;
+  --ht-color-primary-soft: #26442f;
+  --ht-color-brand-deep: #dcbd8f;
+  --ht-color-selection: #8a6f45;
+
+  --ht-color-accent: #dcbd8f;
+  --ht-color-accent-strong: #ecd3ab;
+  --ht-color-text-on-accent: #13241c;
+
+  --ht-color-danger: #ff9e8f;
+  --ht-color-danger-soft: #3a1c18;
+  --ht-color-danger-border: #7a3a30;
+  --ht-color-warning: #f2cf86;
+  --ht-color-warning-soft: #33290f;
+  --ht-color-warning-border: #6b5723;
+  --ht-color-success: #9fd8a8;
+  --ht-color-success-soft: #173826;
+
+  --ht-gradient-brand: linear-gradient(90deg, #dcbd8f 0%, #a9c79b 100%);
+  --ht-glass-bg: rgb(23 43 34 / 72%);
+  --ht-glass-border: rgb(243 236 223 / 10%);
+  --ht-glass-blur: 14px;
+
+  --ht-shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --ht-shadow-md: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px rgb(0 0 0 / 35%);
+  --ht-shadow-lg: 0 18px 56px rgb(0 0 0 / 50%);
+  --ht-focus-ring: 0 0 0 2px #0f1d17, 0 0 0 4px #dcbd8f;
+}
