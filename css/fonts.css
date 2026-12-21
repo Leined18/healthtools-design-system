@@ -1,0 +1,20 @@
+/*
+ * HealthTools: fuentes autoalojadas (sin Google Fonts: ninguna petición a terceros, RGPD).
+ * Bricolage Grotesque (titulares) y Figtree (texto), variables, solo latín básico (español incluido).
+ * Licencia SIL Open Font License 1.1: ver fonts/OFL-*.txt.
+ */
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('./fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Figtree Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url('./fonts/figtree-latin-wght-normal.woff2') format('woff2-variations');
+}
