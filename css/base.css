@@ -29,7 +29,9 @@ body {
 h1,
 h2,
 h3 {
+  font-family: var(--ht-font-display);
   line-height: var(--ht-leading-tight);
+  letter-spacing: -0.02em;
 }
 
 button,
