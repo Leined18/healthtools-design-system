@@ -3,7 +3,7 @@
 Sistema de diseño de HealthTools: **tokens** (color, tipografía, espaciado, radios, sombras, movimiento) y una
 **base** accesible común para el portal y todas las apps. Belleza = claridad + consistencia + espacio en blanco.
 
-Forma parte de [HealthTools](https://github.com/Leined18/Health_Tools_JavaProyect) (ADR-004).
+Forma parte de [VitaTools](https://github.com/Leined18/VitaTools) (ADR-004).
 
 ## Uso
 
