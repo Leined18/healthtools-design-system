@@ -1,6 +1,6 @@
 {
   "name": "@healthtools/design-system",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Tokens de diseño y estilos base de HealthTools (color, tipografía, espaciado, accesibilidad).",
   "license": "UNLICENSED",
   "type": "module",
