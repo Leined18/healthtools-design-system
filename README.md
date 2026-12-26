@@ -39,7 +39,7 @@ Y en el CSS de la app, siempre tokens semánticos, nunca colores a mano:
 
 | Grupo | Tokens | Notas |
 |---|---|---|
-| Superficies y texto | `--ht-color-bg`, `-surface`, `-surface-muted`, `-text`, `-text-muted`, `-text-on-primary`, `-border` | |
+| Superficies y texto | `--ht-color-bg`, `-surface`, `-surface-muted`, `-text`, `-text-muted`, `-text-on-primary`, `-border`, `-backdrop` | `-backdrop` es el velo tras un diálogo |
 | Marca | `--ht-color-primary`, `-primary-strong`, `-primary-soft`, `-brand-deep` | `primary-soft` (salvia) es el tono dominante; `primary` (verde tinta) para enlaces y controles |
 | Acento | `--ht-color-accent`, `-accent-strong`, `-text-on-accent` | Arcilla, **solo** para la acción principal de cada pantalla |
 | Estados | `--ht-color-danger`, `-warning`, `-success` (+ `-soft` y `-border`) | El texto de estado va sobre su `-soft` |
@@ -72,7 +72,7 @@ contraste AA de todas las parejas en cada tema.
 total, solo latín). No se usa Google Fonts: así ninguna visita envía su IP a terceros (RGPD). Licencia SIL OFL
 1.1 en `css/fonts/`.
 
-`base.css` añade tipografía (titulares `h1`–`h3` en la fuente display), foco visible, `.ht-skip-link`, `.ht-visually-hidden` y respeta
+`base.css` añade tipografía (titulares `h1`–`h3` en la fuente display), foco visible, textos de ayuda legibles, diálogos y controles nativos con los colores del tema, `.ht-skip-link`, `.ht-visually-hidden` y respeta
 `prefers-reduced-motion`.
 
 ## Accesibilidad

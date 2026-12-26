@@ -7,6 +7,7 @@
   font-family: var(--ht-font-sans);
   color: var(--ht-color-text);
   background: var(--ht-color-bg);
+  accent-color: var(--ht-color-primary);
   line-height: var(--ht-leading-normal);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -40,6 +41,31 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+/* El gris del navegador para los textos de ayuda no llega al contraste AA sobre los temas oscuros. */
+::placeholder {
+  color: var(--ht-color-text-muted);
+  opacity: 1;
+}
+
+/* La lista desplegada de un <select> la pinta el navegador: sin esto sale blanca o gris en algunos sistemas. */
+option,
+optgroup {
+  color: var(--ht-color-text);
+  background: var(--ht-color-surface);
+}
+
+/* Los diálogos nativos no heredan el tema: el navegador les pone su propio blanco o negro. */
+dialog {
+  color: var(--ht-color-text);
+  background: var(--ht-color-surface);
+  border: 1px solid var(--ht-color-border);
+  box-shadow: var(--ht-shadow-lg);
+}
+
+dialog::backdrop {
+  background: var(--ht-color-backdrop);
 }
 
 button,

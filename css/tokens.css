@@ -1,5 +1,5 @@
 /*
- * HealthTools: tokens de diseño v0.2 (dirección «Buscador»: blanco, salvia y un solo acento arcilla).
+ * HealthTools: tokens de diseño v0.4 (dirección «Buscador»: blanco, salvia y un solo acento arcilla).
  * Única fuente de colores, tipografía, espaciado, radios, sombras y movimiento para el portal y las apps.
  * Usa siempre los semánticos (--ht-color-*); la paleta base (--ht-sage-*, --ht-green-ink-*, …) es para definirlos.
  * Las parejas de texto/fondo cumplen WCAG 2.2 AA: lo comprueba `npm test` (scripts/check-contrast.mjs).
@@ -33,6 +33,7 @@
   --ht-color-text-muted: var(--ht-moss-500);
   --ht-color-text-on-primary: var(--ht-white);
   --ht-color-border: var(--ht-sage-300);
+  --ht-color-backdrop: rgb(15 31 23 / 45%); /* velo tras un diálogo */
 
   /* Color: marca. Salvia es el tono dominante; verde tinta para enlaces y controles. */
   --ht-color-primary: var(--ht-green-ink-600);
